@@ -5,7 +5,7 @@ import { normalizePhone } from '@/lib/phoneMask';
 const KEY = 'flavor_loyalty_session';
 
 interface Session { phone: string; pin: string }
-interface WalletInfo { balance: number; total_earned: number; total_redeemed: number }
+interface WalletInfo { balance: number; total_earned: number; total_redeemed: number; welcome_discount_used?: boolean }
 
 const read = (): Session | null => {
   try {
@@ -50,9 +50,9 @@ export const useLoyaltyWallet = () => {
     setLoading(true);
     const { data } = await supabase.rpc('loyalty_check_redeem', { _phone: s.phone, _pin: s.pin, _order_total: 1 } as any);
     setLoading(false);
-    const r = data as { success: boolean; balance?: number; total_earned?: number; total_redeemed?: number; error?: string } | null;
+    const r = data as { success: boolean; balance?: number; total_earned?: number; total_redeemed?: number; welcome_discount_used?: boolean; error?: string } | null;
     if (r?.success) {
-      setInfo({ balance: r.balance ?? 0, total_earned: r.total_earned ?? 0, total_redeemed: r.total_redeemed ?? 0 });
+      setInfo({ balance: r.balance ?? 0, total_earned: r.total_earned ?? 0, total_redeemed: r.total_redeemed ?? 0, welcome_discount_used: r.welcome_discount_used ?? false });
     } else if (r?.error === 'invalid_pin' || r?.error === 'no_wallet') {
       // session is stale → clear
       clearLoyaltySession();

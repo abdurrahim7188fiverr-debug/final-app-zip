@@ -72,7 +72,7 @@ const CustomerReview = () => {
   } | null>(null);
   const subtotal = getTotal();
   const loyaltyDiscount = loyalty?.discount || 0;
-  const { session: loyaltySession } = useLoyaltyWallet();
+  const { session: loyaltySession, info: loyaltyWalletInfo, refresh: refreshLoyaltyWallet } = useLoyaltyWallet();
   const { data: activeOffer } = useActiveLoyaltyOffer(restaurantId ?? undefined);
   const { data: bestDiscount } = useBestLoyaltyDiscount(restaurantId ?? undefined, loyaltySession?.phone);
   const { data: bogoRules = [] } = useActiveBogoRules(restaurantId ?? undefined);
@@ -116,7 +116,8 @@ const CustomerReview = () => {
   const rewardDiscount = rewardCoupon?.discount || 0;
 
   // Welcome/VIP auto-discount (only if better than membership/offer already applied)
-  const isFirstTimeCustomer = !!loyaltySession && prevOrderCount === 0;
+  // Double-guard: prevOrderCount === 0 AND wallet's welcome_discount_used flag is false
+  const isFirstTimeCustomer = !!loyaltySession && prevOrderCount === 0 && !loyaltyWalletInfo?.welcome_discount_used;
   const isVipCustomer = !!loyaltySession && loyaltyMeta?.vip_enabled && prevOrderCount >= (loyaltyMeta?.vip_order_threshold ?? 5);
   let welcomeVipDiscount = 0;
   let welcomeVipLabel = '';
@@ -360,9 +361,26 @@ const CustomerReview = () => {
         const rres = rdata as { success?: boolean; error?: string };
         if (rerr || !rres?.success) {
           toast({ title: t('review.loyaltyRedeemFailed'), description: rres?.error || rerr?.message || t('review.tryLater'), variant: 'destructive' });
+        } else {
+          // Refresh wallet balance so UI shows updated (deducted) points
+          refreshLoyaltyWallet();
         }
       } catch (e) {
         console.error('[order] loyalty redeem step failed', e);
+      }
+    }
+
+    // Mark welcome discount as used (one-time only) — best effort
+    if (useWelcomeVip && isFirstTimeCustomer && loyaltySession) {
+      try {
+        await (supabase as any).rpc('loyalty_mark_welcome_used', {
+          _phone: loyaltySession.phone,
+          _pin: loyaltySession.pin,
+        });
+        // Refresh wallet so the welcome_discount_used flag updates in cache
+        refreshLoyaltyWallet();
+      } catch (e) {
+        console.error('[order] mark welcome used failed', e);
       }
     }
 
