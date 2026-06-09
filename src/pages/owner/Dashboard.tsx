@@ -26,6 +26,7 @@ import ChatFloatingButton from '@/components/owner/ChatFloatingButton';
 
 import { PendingOrdersAlert } from '@/components/owner/PendingOrdersAlert';
 import { PendingReservationsAlert } from '@/components/owner/PendingReservationsAlert';
+import { BookingsSummaryCard } from '@/components/owner/BookingsSummaryCard';
 import { useAutoRefresh } from '@/hooks/useAutoRefresh';
 
 import { useRealtimeOrders } from '@/hooks/useRealtimeOrders';
@@ -328,6 +329,9 @@ const OwnerDashboard = () => {
       <RiderEventsListener restaurantId={restaurant.id} />
 
       <OnlineOrdersPanel restaurantId={restaurant.id} mode="dashboard" />
+
+      {/* Reservations & Takeaway summary — always visible, links to /owner/bookings */}
+      <BookingsSummaryCard restaurantId={restaurant.id} />
 
       {/* COD Settlement summary — quick view */}
       <Link to="/owner/finance?tab=settlement" className="block mb-3">
