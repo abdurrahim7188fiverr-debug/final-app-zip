@@ -36,7 +36,10 @@ export const useCustomerProfile = (restaurantId: string | null | undefined) => {
   return { deviceId, profile };
 };
 
-/** Past orders + reviews for THIS device at THIS restaurant only. */
+/** Past orders + reviews for THIS device at THIS restaurant only.
+ *  Uses a SECURITY DEFINER RPC so anon customers can read their own
+ *  orders without a broad SELECT policy on the orders table.
+ */
 export const useCustomerHistory = (restaurantId: string | null | undefined) => {
   const deviceId = getDeviceId();
 
@@ -44,24 +47,15 @@ export const useCustomerHistory = (restaurantId: string | null | undefined) => {
     queryKey: ['customer-history', restaurantId, deviceId],
     enabled: !!restaurantId,
     queryFn: async () => {
-      const [ordersRes, reviewsRes] = await Promise.all([
-        supabase
-          .from('orders')
-          .select('id, total, status, table_number, created_at, order_items(name, quantity, price)')
-          .eq('restaurant_id', restaurantId!)
-          .eq('device_id', deviceId)
-          .order('created_at', { ascending: false })
-          .limit(20),
-        supabase
-          .from('customer_reviews')
-          .select('id, order_id, rating, comment, created_at')
-          .eq('restaurant_id', restaurantId!)
-          .eq('device_id', deviceId)
-          .order('created_at', { ascending: false }),
-      ]);
+      const { data, error } = await (supabase as any).rpc('get_customer_history', {
+        _device_id: deviceId,
+        _restaurant_id: restaurantId!,
+      });
+      if (error) throw error;
+      const result = data as { orders: any[]; reviews: any[] } | null;
       return {
-        orders: ordersRes.data || [],
-        reviews: reviewsRes.data || [],
+        orders: result?.orders || [],
+        reviews: result?.reviews || [],
       };
     },
   });

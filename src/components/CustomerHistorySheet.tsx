@@ -111,7 +111,12 @@ export const CustomerHistorySheet = ({
     },
   });
   const surveyedSet = new Set(surveyedOrderIds);
-  const eligibleSurveyOrder = pastOrders.find((o) => o.id && !surveyedSet.has(o.id)) || null;
+  // Allow survey for any non-pending/preparing/cancelled order (includes "ready" + "served").
+  // Previously only pastOrders were checked, which excluded "ready" orders and kept the button disabled.
+  const surveyEligibleOrders = orders.filter(
+    (o) => o.status !== 'pending' && o.status !== 'preparing' && o.status !== 'cancelled'
+  );
+  const eligibleSurveyOrder = surveyEligibleOrders.find((o) => o.id && !surveyedSet.has(o.id)) || null;
   const hasUnsurveyedActive = activeOrders.some((o) => o.id && !surveyedSet.has(o.id));
 
   return (
