@@ -47,9 +47,11 @@ export const useCustomerHistory = (restaurantId: string | null | undefined) => {
     queryKey: ['customer-history', restaurantId, deviceId],
     enabled: !!restaurantId,
     queryFn: async () => {
+      // Use original 3-param signature: (_restaurant_id uuid, _device_id text, _phone text)
       const { data, error } = await (supabase as any).rpc('get_customer_history', {
-        _device_id: deviceId,
         _restaurant_id: restaurantId!,
+        _device_id: deviceId,
+        _phone: getStoredCustomerPhone() || null,
       });
       if (error) throw error;
       const result = data as { orders: any[]; reviews: any[] } | null;
