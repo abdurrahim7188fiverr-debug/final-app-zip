@@ -21,7 +21,7 @@ export function RiderRequestBadge({ orderId }: Props) {
 
   const { data: requests = [] } = useQuery<Req[]>({
     queryKey: ['order-rider-requests', orderId],
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const { data } = await (supabase as any)
         .from('rider_order_requests')

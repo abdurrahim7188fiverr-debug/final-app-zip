@@ -39,7 +39,7 @@ export default function SettlementTrackingCard({ riderId }: Props) {
         .maybeSingle();
       return data;
     },
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
   });
 
   if (!active) return null;

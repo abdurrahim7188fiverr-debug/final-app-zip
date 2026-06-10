@@ -64,7 +64,7 @@ export function OrderEtaBadge({ order }: Props) {
   useQuery({
     queryKey: ['order-rider-loc', order.id],
     enabled: !!isLive && custLat != null && custLng != null,
-    refetchInterval: 20_000,
+    refetchInterval: 30_000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       const { data } = await supabase

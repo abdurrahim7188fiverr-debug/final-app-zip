@@ -16,7 +16,7 @@ type Stop = {
 export default function NextStopCard({ userId }: { userId: string }) {
   const { data: stops = [] } = useQuery({
     queryKey: ['rider-route', userId],
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const { data, error } = await (supabase as any).rpc('get_rider_route_order', {
         p_rider_user_id: userId,

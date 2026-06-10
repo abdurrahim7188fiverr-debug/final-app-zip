@@ -62,7 +62,7 @@ function SOSTab() {
       const { data } = await q.limit(100);
       return data || [];
     },
-    refetchInterval: 10000,
+    refetchInterval: 30_000,
   });
 
   const resolve = async (status: 'resolved' | 'dismissed') => {

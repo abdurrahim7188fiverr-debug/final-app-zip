@@ -20,8 +20,8 @@ const load = async (): Promise<void> => {
   if (inflight) return inflight;
   inflight = (async () => {
     const [s, o] = await Promise.all([
-      supabase.from("service_kill_switches").select("key,enabled"),
-      supabase.from("restaurant_service_overrides").select("restaurant_id,service_key,enabled"),
+      supabase.from("service_kill_switches").select("key,enabled").limit(200),
+      supabase.from("restaurant_service_overrides").select("restaurant_id,service_key,enabled").limit(5000),
     ]);
     cache = {
       switches: (s.data ?? []) as Switch[],

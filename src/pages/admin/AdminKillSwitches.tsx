@@ -34,9 +34,10 @@ export default function AdminKillSwitches() {
   const load = async () => {
     const { data, error } = await supabase
       .from("service_kill_switches")
-      .select("*")
+      .select("key, label, category, enabled, description")
       .order("category")
-      .order("label");
+      .order("label")
+      .limit(200);
     if (error) toast.error(error.message);
     else setRows((data ?? []) as KillSwitch[]);
     setLoading(false);

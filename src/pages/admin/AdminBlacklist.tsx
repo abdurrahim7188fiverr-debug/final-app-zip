@@ -27,8 +27,9 @@ export default function AdminBlacklist() {
     setLoading(true);
     const { data, error } = await supabase
       .from("customer_blacklist")
-      .select("*")
-      .order("created_at", { ascending: false });
+      .select("id, phone, reason, blacklisted_by, expires_at, created_at")
+      .order("created_at", { ascending: false })
+      .limit(500);
     if (error) toast.error(error.message);
     else setRows((data ?? []) as Row[]);
     setLoading(false);

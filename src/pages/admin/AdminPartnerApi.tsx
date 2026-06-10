@@ -81,7 +81,7 @@ export default function AdminPartnerApi() {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase.from("partner_api_keys").select("*").order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("partner_api_keys").select("*").order("created_at", { ascending: false }).limit(200);
     if (error) toast.error(error.message);
     else setKeys((data ?? []) as ApiKey[]);
     setLoading(false);

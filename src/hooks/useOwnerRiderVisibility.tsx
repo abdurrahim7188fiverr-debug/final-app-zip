@@ -55,7 +55,7 @@ export function useOwnerRiderVisibility(restaurantId?: string, entryUserId?: str
 
   const query = useQuery({
     queryKey: ['owner-rider-vis', scope],
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
       const riderLiveAfter = Date.now() - 3 * 60 * 1000;

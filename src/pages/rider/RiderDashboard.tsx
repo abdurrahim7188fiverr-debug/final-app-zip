@@ -51,7 +51,7 @@ export default function RiderDashboard() {
 
   const { data: requests = [] } = useQuery({
     queryKey: ['rider-requests', rider.id],
-    refetchInterval: 5000,
+    refetchInterval: 10_000,
     queryFn: async () => {
       const { data } = await supabase
         .from('rider_order_requests')
@@ -65,7 +65,7 @@ export default function RiderDashboard() {
 
   const { data: activeOrders = [] } = useQuery({
     queryKey: ['rider-active', rider.id],
-    refetchInterval: 15000,
+    refetchInterval: 20_000,
     queryFn: async () => {
       const { data } = await supabase
         .from('online_orders')

@@ -39,7 +39,7 @@ export default function AdminOwnerSettlements() {
       }
       return data || [];
     },
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
   });
 
   useEffect(() => {

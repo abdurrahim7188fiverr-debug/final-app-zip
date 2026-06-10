@@ -100,7 +100,7 @@ export default function AdminNotificationProviders() {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase.from("notification_provider_settings").select("*").order("category").order("provider_key");
+    const { data, error } = await supabase.from("notification_provider_settings").select("*").order("category").order("provider_key").limit(100);
     if (error) toast.error(error.message);
     else setItems((data ?? []) as unknown as Provider[]);
     setLoading(false);

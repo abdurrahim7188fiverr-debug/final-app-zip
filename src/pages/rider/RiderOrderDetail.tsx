@@ -35,11 +35,11 @@ export default function RiderOrderDetail() {
   const { data: order } = useQuery({
     queryKey: ['rider-order', orderId],
     enabled: !!orderId,
-    refetchInterval: 10_000,
+    refetchInterval: 20_000,
     queryFn: async () => {
       const { data } = await supabase
         .from('online_orders')
-        .select('*, restaurants(name, address, latitude, longitude)')
+        .select('id, order_code, status, customer_name, customer_phone, customer_address, customer_lat, customer_lng, total, payment_method, distance_km, rider_lat, rider_lng, delivered_at, cancelled_at, proof_image_url, cod_collected, restaurant_id, created_at, restaurants(name, address, latitude, longitude)')
         .eq('id', orderId!)
         .maybeSingle();
       return data;

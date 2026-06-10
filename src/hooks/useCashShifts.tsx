@@ -92,7 +92,7 @@ export const useLiveShiftTotals = (shift?: CashShift | null) =>
   useQuery({
     queryKey: ['shift-live-totals', shift?.id],
     enabled: !!shift && shift.status === 'open',
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const since = shift!.opened_at;
       const [posRes, ordRes, mvRes] = await Promise.all([

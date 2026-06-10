@@ -65,7 +65,7 @@ export default function AdminEmailTemplates() {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase.from("email_template_settings").select("*").order("template_key");
+    const { data, error } = await supabase.from("email_template_settings").select("*").order("template_key").limit(100);
     if (error) toast.error(error.message);
     else setItems((data ?? []) as Tpl[]);
     setLoading(false);

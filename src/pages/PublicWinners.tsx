@@ -73,7 +73,7 @@ const PublicWinners = () => {
       if (error) throw error;
       return (data || []) as WinnerRow[];
     },
-    refetchInterval: 15000,
+    refetchInterval: 60_000,
     refetchIntervalInBackground: false,
   });
 

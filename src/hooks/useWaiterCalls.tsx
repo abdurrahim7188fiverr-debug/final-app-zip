@@ -26,7 +26,8 @@ export const useWaiterCalls = (restaurantId: string | undefined, options?: { ann
         .select('id, restaurant_id, table_number, status, created_at')
         .eq('restaurant_id', restaurantId!)
         .eq('status', 'pending')
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(100);
       if (error) throw error;
       return data as WaiterCall[];
     },

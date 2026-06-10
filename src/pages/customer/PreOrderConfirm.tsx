@@ -36,7 +36,7 @@ const PreOrderConfirm = () => {
   const { data: order, isLoading } = useQuery({
     queryKey: ['preorder-confirm', orderId],
     enabled: !!orderId,
-    refetchInterval: 10000,
+    refetchInterval: 20_000,
     queryFn: async () => {
       const { data, error } = await supabase.from('orders')
         .select('id, restaurant_id, table_number, customer_name, customer_phone, status, total, platform_fee, order_type, scheduled_at, pickup_code, payment_method, payment_status, picked_up_at, created_at, order_items(id, name, price, quantity)')

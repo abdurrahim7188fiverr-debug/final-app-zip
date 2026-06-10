@@ -20,7 +20,7 @@ export default function RiderAdminChat() {
 
   const { data: messages = [] } = useQuery({
     queryKey: ['rider-admin-msgs', rider.id],
-    refetchInterval: 10000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const { data } = await (supabase as any).from('admin_rider_messages')
         .select('id,rider_id,sender_role,body,created_at').eq('rider_id', rider.id)

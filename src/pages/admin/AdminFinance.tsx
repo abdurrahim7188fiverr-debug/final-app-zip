@@ -9,10 +9,11 @@ const AdminFinance = () => {
   const { data, isLoading } = useQuery({
     queryKey: ['admin-finance'],
     queryFn: async () => {
+      const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
       const [restRes, ordersRes, creditsRes] = await Promise.all([
-        supabase.from('restaurants').select('id, name, slug'),
-        supabase.from('orders').select('restaurant_id, total, platform_fee'),
-        supabase.from('restaurant_credits').select('restaurant_id, balance'),
+        supabase.from('restaurants').select('id, name, slug').limit(5000),
+        supabase.from('orders').select('restaurant_id, total, platform_fee').gte('created_at', since).limit(100_000),
+        supabase.from('restaurant_credits').select('restaurant_id, balance').limit(5000),
       ]);
       const restaurants = restRes.data || [];
       const orders = ordersRes.data || [];
@@ -51,8 +52,8 @@ const AdminFinance = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
         {[
-          { icon: DollarSign, label: "Total Platform Revenue (Fees)", value: `৳${(data?.totalFee ?? 0).toFixed(2)}` },
-          { icon: TrendingUp, label: "Total Order Volume", value: `৳${(data?.totalRev ?? 0).toFixed(2)}` },
+          { icon: DollarSign, label: "Total Platform Revenue (Fees, last 12m)", value: `৳${(data?.totalFee ?? 0).toFixed(2)}` },
+          { icon: TrendingUp, label: "Total Order Volume (last 12m)", value: `৳${(data?.totalRev ?? 0).toFixed(2)}` },
           { icon: Building2, label: "Restaurants", value: String(data?.restaurantCount ?? 0) },
         ].map((s, i) => (
           <Card key={s.label} className="p-4 animate-admin-fade-in-up" style={{ animationDelay: `${i * 0.07}s` }}>

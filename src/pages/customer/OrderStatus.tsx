@@ -69,7 +69,7 @@ const OrderStatus = () => {
   const { data: statusPayload, isLoading, refetch } = useQuery({
     queryKey: ['customer-order-status', orderId, tick],
     enabled: !!orderId,
-    refetchInterval: 15000,
+    refetchInterval: 20_000,
     queryFn: async () => {
       const { data, error } = await (supabase as any).rpc('get_customer_order_status', {
         _order_id: orderId!,

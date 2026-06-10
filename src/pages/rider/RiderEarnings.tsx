@@ -73,7 +73,7 @@ export default function RiderEarnings() {
         .limit(50);
       return data || [];
     },
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
   });
 
   // Withdraw lifetime → amounts already taken out of income balance

@@ -32,7 +32,7 @@ export default function RiderInboxButton({ onlineOrderId, restaurantId, senderNa
       if (error) throw error;
       return data || [];
     },
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
   });
 
   // Unread count (messages not from rider and not yet read by rider)
