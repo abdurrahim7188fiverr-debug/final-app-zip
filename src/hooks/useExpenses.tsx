@@ -34,7 +34,7 @@ export const useExpenses = (restaurantId: string | undefined, startDate?: string
     queryKey: ['expenses', restaurantId, startDate, endDate],
     enabled: !!restaurantId,
     queryFn: async () => {
-      let q = supabase.from('restaurant_expenses' as any).select('id, restaurant_id, category, amount, description, vendor, receipt_url, expense_date, created_by, created_at, updated_at').eq('restaurant_id', restaurantId!).order('expense_date', { ascending: false });
+      let q = supabase.from('restaurant_expenses' as any).select('id, restaurant_id, category, amount, description, vendor, receipt_url, expense_date, created_by, created_at, updated_at').eq('restaurant_id', restaurantId!).order('expense_date', { ascending: false }).limit(1000);
       if (startDate) q = q.gte('expense_date', startDate);
       if (endDate) q = q.lte('expense_date', endDate);
       const { data, error } = await q;

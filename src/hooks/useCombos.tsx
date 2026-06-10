@@ -32,7 +32,8 @@ export const useCombos = (restaurantId?: string) =>
         .from('combo_deals')
         .select(COMBO_COLS)
         .eq('restaurant_id', restaurantId)
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(200);
       if (error) throw error;
       return (data as Combo[]) || [];
     },

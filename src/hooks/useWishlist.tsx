@@ -12,7 +12,9 @@ export function useWishlist() {
       const { data, error } = await (supabase as any)
         .from('customer_wishlists')
         .select('id, menu_item_id, restaurant_id, created_at, menu_items(id, name, name_bn, price, online_price, image, online_image, is_available), restaurants(id, name, slug)')
-        .order('created_at', { ascending: false });
+        .eq('user_id', user!.id)
+        .order('created_at', { ascending: false })
+        .limit(200);
       if (error) throw error;
       return (data || []) as Array<any>;
     },
@@ -27,7 +29,9 @@ export function useWishlistIds() {
     queryFn: async () => {
       const { data, error } = await (supabase as any)
         .from('customer_wishlists')
-        .select('menu_item_id');
+        .select('menu_item_id')
+        .eq('user_id', user!.id)
+        .limit(500);
       if (error) throw error;
       return new Set<string>((data || []).map((r: any) => r.menu_item_id));
     },

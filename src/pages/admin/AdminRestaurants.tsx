@@ -53,7 +53,7 @@ export const AdminRestaurants = () => {
     queryKey: ["admin-restaurants"],
     queryFn: async () => {
       const [{ data: restaurants }, { data: riders }] = await Promise.all([
-        supabase.from("restaurants").select("*").order("created_at", { ascending: false }),
+        supabase.from("restaurants").select("id, name, slug, tier, tier_expires_at, tier_features_enabled, billing_mode, owner_id, created_at").order("created_at", { ascending: false }).limit(2000),
         supabase.from("riders").select("user_id"),
       ]);
       const riderUserIds = new Set((riders ?? []).map((r) => r.user_id).filter(Boolean));

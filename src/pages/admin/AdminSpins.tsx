@@ -30,7 +30,7 @@ const AdminSpins = () => {
 
   const { data: prizes = [] } = useQuery({
     queryKey: ['admin-prizes'],
-    queryFn: async () => (await supabase.from('prize_templates').select('id, restaurant_id, label, type, value, weight, is_active, created_at').order('created_at')).data || [],
+    queryFn: async () => (await supabase.from('prize_templates').select('id, restaurant_id, label, type, value, weight, is_active, created_at').order('created_at').limit(500)).data || [],
     // Phase 1a: 60s polling instead of realtime channel
     refetchInterval: 60_000,
     staleTime: 30_000,
