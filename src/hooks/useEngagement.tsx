@@ -91,7 +91,7 @@ const adminListHook = (table: string, key: string) => () => {
     refetchInterval: 30_000, // background poll every 30 s
     refetchIntervalInBackground: false,
     queryFn: async () => {
-      const { data, error } = await sb.from(table).select('*').order('created_at', { ascending: false });
+      const { data, error } = await sb.from(table).select('*').order('created_at', { ascending: false }).limit(500);
       if (error) throw error;
       return data || [];
     },
@@ -129,7 +129,7 @@ export const useMemberOffersAdmin = () => {
     refetchInterval: 60_000 + Math.floor(Math.random() * 5_000),
     refetchIntervalInBackground: false,
     queryFn: async () => {
-      const { data, error } = await sb.from('member_offers').select('id, title, description, discount_percent, min_order, valid_from, valid_until, active, image_url, created_at, updated_at').order('created_at', { ascending: false });
+      const { data, error } = await sb.from('member_offers').select('id, title, description, discount_percent, min_order, valid_from, valid_until, active, image_url, created_at, updated_at').order('created_at', { ascending: false }).limit(200);
       if (error) throw error;
       return data || [];
     },
@@ -219,7 +219,7 @@ export const useAllReferrals = () =>
   useQuery({
     queryKey: ['all-referrals'],
     queryFn: async () => {
-      const { data, error } = await sb.from('referrals').select('id, referrer_phone, referee_phone, code, status, reward_issued_at, created_at').order('created_at', { ascending: false });
+      const { data, error } = await sb.from('referrals').select('id, referrer_phone, referee_phone, code, status, reward_issued_at, created_at').order('created_at', { ascending: false }).limit(1000);
       if (error) throw error;
       return data || [];
     },

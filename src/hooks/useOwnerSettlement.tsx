@@ -66,7 +66,7 @@ export function useOwnerCodBalance() {
   return useQuery({
     queryKey: ['owner-cod-balance', user?.id],
     enabled: !!user,
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
     staleTime: 0,
     queryFn: async () => {
       const { data, error } = await supabase.rpc('get_owner_cod_balance', { _owner_id: user!.id });
@@ -87,7 +87,7 @@ export function useOwnerSettlementRequests() {
   return useQuery({
     queryKey: ['owner-settlement-requests', user?.id],
     enabled: !!user,
-    refetchInterval: 15000,
+    refetchInterval: 30_000,
     staleTime: 0,
     queryFn: async () => {
       const { data, error } = await supabase

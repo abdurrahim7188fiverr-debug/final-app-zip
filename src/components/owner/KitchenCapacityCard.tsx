@@ -25,7 +25,7 @@ export default function KitchenCapacityCard({ restaurantId }: { restaurantId: st
         .eq('id', restaurantId).maybeSingle();
       return data;
     },
-    refetchInterval: 15_000,
+    refetchInterval: 60_000,
   });
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function KitchenCapacityCard({ restaurantId }: { restaurantId: st
         .in('status', ['pending', 'confirmed', 'preparing']);
       return count || 0;
     },
-    refetchInterval: 30_000,
+    refetchInterval: 60_000,
   });
 
   const save = async () => {

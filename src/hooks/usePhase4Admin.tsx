@@ -140,7 +140,7 @@ export function useLiveCityFleet() {
       ]);
       return { riders: riders.data ?? [], orders: orders.data ?? [] };
     },
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
   });
 }
 

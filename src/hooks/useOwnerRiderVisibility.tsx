@@ -180,7 +180,7 @@ export function useOwnerRiderVisibility(restaurantId?: string, entryUserId?: str
   // Realtime invalidation
   useEffect(() => {
     const ch = supabase
-      .channel(`owner-rider-vis-${Math.random().toString(36).slice(2)}`)
+      .channel(`owner-rider-vis-${restaurantId ?? entryUserId ?? 'global'}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'riders' },
         () => qc.invalidateQueries({ queryKey: ['owner-rider-vis', scope] }))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'rider_order_requests' },

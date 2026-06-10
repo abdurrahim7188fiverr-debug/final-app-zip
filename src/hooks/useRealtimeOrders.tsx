@@ -105,7 +105,7 @@ function buildChannel(restaurantId: string, qc: QueryClient, entry: SharedEntry)
   };
 
   return supabase
-    .channel(`orders-${restaurantId}-${Date.now()}`)
+    .channel(`orders-rt-${restaurantId}`)
     .on(
       'postgres_changes',
       { event: 'INSERT', schema: 'public', table: 'orders', filter: `restaurant_id=eq.${restaurantId}` },

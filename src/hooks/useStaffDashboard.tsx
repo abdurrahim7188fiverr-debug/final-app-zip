@@ -43,7 +43,7 @@ export const useStaffDashboard = (session: StaffSession | null) => {
   const query = useQuery({
     queryKey: ['staff-dashboard', session?.staff_id],
     enabled: !!session,
-    refetchInterval: 20000, // Phase 1: 8s → 20s
+    refetchInterval: 30_000, // 8s → 20s → 30s (realtime is primary)
     staleTime: 0,
     refetchOnMount: 'always',
     refetchOnWindowFocus: true,

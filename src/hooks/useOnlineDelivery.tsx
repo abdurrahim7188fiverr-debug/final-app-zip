@@ -81,7 +81,7 @@ export const useOnlineOrders = (restaurantId?: string) => {
     queryKey: ['online-orders', restaurantId],
     enabled: !!restaurantId,
     staleTime: 0,
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
     refetchOnMount: 'always',
     refetchOnWindowFocus: true,
     refetchOnReconnect: 'always',
@@ -307,7 +307,7 @@ export const useTrackOnlineOrder = (code?: string) => {
   const query = useQuery({
     queryKey: ['track-online-order', code],
     enabled: !!code,
-    refetchInterval: 15_000, // safety net; realtime is primary
+    refetchInterval: 30_000, // safety net; realtime is primary
     queryFn: async () => {
       // Use online_orders base table (has public USING(true) RLS policy for customers).
       // online_orders_full view is restricted to owner/rider/admin — customers can't access it.
@@ -381,7 +381,7 @@ export const useOrderStatuses = (codes: string[]) => {
   return useQuery({
     queryKey: ['order-statuses', codes.join(',')],
     enabled: codes.length > 0,
-    refetchInterval: 20_000,
+    refetchInterval: 30_000,
     queryFn: async () => {
       const { data, error } = await supabase
         .from('online_orders')
